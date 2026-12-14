@@ -1,0 +1,56 @@
+{% extends 'base.njk' %}
+
+{% block title %}Cart{% endblock %}
+
+{% block body %}
+<!-- Cart Start -->
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Cart list Start -->
+        <div class="col-lg-8" id="cart-items">
+            {% for item in items %}
+            <div class="blog-item mb-5 cart-item" id="item-{{ item.id }}" data-id="{{ item.id }}" data-price="{{ item.price }}">
+                <div class="row g-0 bg-light overflow-hidden">
+                    <div class="col-12 col-sm-5 h-100">
+                        <img class="img-fluid h-100" src="{{ asset('img/' ~ item.photo) }}" alt="{{ item.name }}" style="object-fit: cover;">
+                    </div>
+                    <div class="col-12 col-sm-7 h-100 d-flex flex-column justify-content-center">
+                        <div class="p-4">
+                            <div class="d-flex mb-3">
+                                <h4 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">
+                                    <span class="item-price">{{ item.price | money }}</span> €
+                                </h4>
+                            </div>
+                            <h5 class="text-uppercase mb-3">{{ item.name }}</h5>
+                            <div class="input-group mb-3" style="max-width: 220px;">
+                                <input type="number" min="1" class="form-control item-quantity" value="{{ item.quantity }}">
+                                <button type="button" class="btn btn-outline-primary update-cart-item">Update</button>
+                            </div>
+                            <p class="mb-3">Subtotal: <strong><span class="item-subtotal">{{ (item.price * item.quantity) | money }}</span> €</strong></p>
+                            <a href="#" class="btn btn-primary py-2 px-4 remove-from-cart">Remove from cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <p id="cart-empty" class="lead" {% if items.length %}style="display:none"{% endif %}>
+                Your cart is empty. <a href="{{ path('product') }}">Browse our products</a>.
+            </p>
+        </div>
+        <!-- Cart list End -->
+
+        <!-- Sidebar Start -->
+        <div class="col-lg-4">
+            <h3 class="text-uppercase border-start border-5 border-primary ps-3 mb-4">Cart</h3>
+            <div class="bg-light text-center" style="padding: 30px;">
+                <div class="d-flex mb-3">
+                    <h4 id="totalCart" class="text-uppercase ps-3 mb-4">Total <span id="totalCartValue">{{ totalCart | money }}</span> €</h4>
+                </div>
+                <a href="#" class="btn btn-primary py-2 px-4">Checkout</a>
+            </div>
+        </div>
+        <!-- Sidebar End -->
+    </div>
+</div>
+<!-- Cart End -->
+{% endblock %}

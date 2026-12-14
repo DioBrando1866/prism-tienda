@@ -1,0 +1,37 @@
+{% extends 'base.njk' %}
+{% block title %}Admin - {{ resource.label }}{% endblock %}
+{% block body %}
+<div class="container py-5">
+    <ul class="nav nav-tabs mb-4">
+        {% for r in resources %}
+        <li class="nav-item"><a class="nav-link {{ 'active' if r.key == resource.key }}" href="{{ path('admin') }}/{{ r.key }}">{{ r.label }}</a></li>
+        {% endfor %}
+    </ul>
+    <div class="d-flex justify-content-between mb-3">
+        <h1 class="h3">{{ resource.label }}</h1>
+        <a class="btn btn-primary" href="{{ path('admin') }}/{{ resource.key }}/new">New</a>
+    </div>
+    <div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>ID</th>{% for f in resource.fields %}<th>{{ f.label }}</th>{% endfor %}<th></th></tr></thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.id }}</td>
+                {% for f in resource.fields %}<td>{{ row[f.name] }}</td>{% endfor %}
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="{{ path('admin') }}/{{ resource.key }}/{{ row.id }}/edit">Edit</a>
+                    <form method="post" action="{{ path('admin') }}/{{ resource.key }}/{{ row.id }}/delete" class="d-inline" onsubmit="return confirm('Delete this item?')">
+                        <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="{{ resource.fields.length + 2 }}" class="text-center">No items yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

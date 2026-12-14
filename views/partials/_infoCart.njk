@@ -1,0 +1,33 @@
+<div class="modal fade" id="cart-modal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cartModalLabel">Product added to cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="data-container">
+          <div class="row">
+            <div class="col-md-3">
+              <img class="img-thumbnail img-responsive" style="max-width:128px" src="" alt="">
+            </div>
+            <div class="col-md-9">
+              <h4 class="name"></h4>
+              <div class="input-group" style="max-width: 220px;">
+                <input type="number" min="1" id="quantity" class="form-control" value="1">
+                <button type="button" class="btn btn-primary update">Update</button>
+              </div>
+              <small id="cart-modal-msg" class="text-success d-block mt-2"></small>
+            </div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-md-4">
+              <a href="{{ path('cart') }}" class="btn btn-primary">View cart</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

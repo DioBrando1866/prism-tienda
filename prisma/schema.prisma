@@ -1,0 +1,37 @@
+// Mismo esquema que las entidades Doctrine de Symfony (mismas tablas y columnas),
+// así puedes reutilizar tu base de datos MySQL `tienda`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Product {
+  id    Int    @id @default(autoincrement())
+  name  String @db.VarChar(255)
+  photo String @db.VarChar(255)
+  price Float
+
+  @@map("product")
+}
+
+model Team {
+  id          Int    @id @default(autoincrement())
+  name        String @db.VarChar(255)
+  photo       String @db.VarChar(255)
+  designation String @db.VarChar(255)
+
+  @@map("team")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique(map: "UNIQ_IDENTIFIER_EMAIL") @db.VarChar(180)
+  roles    Json
+  password String @db.VarChar(255)
+
+  @@map("user")
+}
