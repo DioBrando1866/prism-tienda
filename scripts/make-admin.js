@@ -1,4 +1,3 @@
-// Da el rol ROLE_ADMIN a un usuario ya registrado:  npm run make-admin -- usuario@correo.com
 import { prisma } from '../src/lib/prisma.js';
 
 const email = process.argv[2]?.toLowerCase();

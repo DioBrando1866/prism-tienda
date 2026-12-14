@@ -1,6 +1,5 @@
 import { prisma } from '../lib/prisma.js';
 
-// Carga el usuario de la sesión (equivalente a `app.user` en Twig)
 export async function loadUser(req, res, next) {
   req.user = null;
   if (req.session.userId) {
@@ -16,7 +15,6 @@ export async function loadUser(req, res, next) {
   next();
 }
 
-// Equivalente a access_control: - { path: ^/admin, roles: ROLE_ADMIN }
 export function requireAdmin(req, res, next) {
   if (!req.user) return res.redirect('/login');
   if (!req.user.isAdmin) {

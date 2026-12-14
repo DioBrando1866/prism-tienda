@@ -20,20 +20,17 @@ const isProd = process.env.NODE_ENV === 'production';
 
 export const app = express();
 
-// ---- Plantillas (Nunjucks, sintaxis casi idéntica a Twig) ----
 const env = nunjucks.configure(path.join(root, 'views'), { autoescape: true, express: app, noCache: !isProd });
-env.addGlobal('path', routePath);                                   // {{ path('index') }}
-env.addGlobal('asset', (p) => '/' + String(p).replace(/^\/+/, '')); // {{ asset('img/x.jpg') }}
-env.addFilter('money', (n) => Number(n).toFixed(2));                // {{ price | money }}
+env.addGlobal('path', routePath);
+env.addGlobal('asset', (p) => '/' + String(p).replace(/^\/+/, ''));
+env.addFilter('money', (n) => Number(n).toFixed(2));
 app.set('view engine', 'njk');
 
-// ---- Estáticos y parsers ----
 app.use(express.static(path.join(root, 'public'), { index: false }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use((req, res, next) => { req.body ??= {}; next(); }); // Express 5 deja req.body sin definir si no hay cuerpo
+app.use((req, res, next) => { req.body ??= {}; next(); });
 
-// ---- Sesión (guarda el carro y el usuario) ----
 if (isProd) app.set('trust proxy', 1);
 if (isProd && !process.env.SESSION_SECRET) throw new Error('Define SESSION_SECRET en producción');
 app.use(session({
@@ -44,25 +41,21 @@ app.use(session({
   cookie: { httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 1000 * 60 * 60 * 24 * 7 },
 }));
 
-// ---- Variables disponibles en todas las plantillas ----
 app.use(csrf);
 app.use(loadUser);
 app.use((req, res, next) => {
   req.cart = new CartService(req.session);
-  // En Twig era el servicio global `cart`: {{ cart.totalItems }}
   res.locals.cart = { totalItems: req.cart.totalItems() };
   res.locals.currentRoute = routeNameFor(req.path);
   next();
 });
 
-// ---- Rutas ----
 app.use('/', pages);
 app.use('/api/productos', api);
 app.use('/cart', cart);
 app.use('/', auth);
 app.use('/admin', admin);
 
-// ---- Errores ----
 app.use((req, res) => {
   res.status(404).format({
     json: () => res.json([]),

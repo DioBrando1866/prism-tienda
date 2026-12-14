@@ -2,8 +2,6 @@ import { Router } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { requireAdmin } from '../middleware/auth.js';
 
-// Sustituto sencillo de EasyAdmin: CRUD de Team y Product protegido con ROLE_ADMIN.
-// (Para explorar la base de datos con interfaz gráfica: `npm run studio`)
 export const admin = Router();
 admin.use(requireAdmin);
 
@@ -34,7 +32,6 @@ function resourceFor(req, res, next) {
   next();
 }
 
-// Lee y valida el formulario según los campos del recurso
 function parse(resource, body) {
   const data = {};
   const errors = [];
@@ -55,7 +52,6 @@ function parse(resource, body) {
 
 const idOf = (req) => (/^\d+$/.test(req.params.id) ? Number(req.params.id) : -1);
 
-// /admin redirige a Team, como el DashboardController original
 admin.get('/', (req, res) => res.redirect('/admin/team'));
 
 admin.get('/:resource', resourceFor, async (req, res) => {

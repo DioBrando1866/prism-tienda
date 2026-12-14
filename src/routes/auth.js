@@ -4,8 +4,6 @@ import { prisma } from '../lib/prisma.js';
 
 export const auth = Router();
 
-// Regenerar el id de sesión al hacer login evita "session fixation",
-// pero hay que conservar el carro (Symfony también lo conserva).
 function logIn(req, user, done) {
   const keep = { _cart: req.session._cart };
   req.session.regenerate((err) => {
@@ -24,7 +22,6 @@ auth.post('/login', async (req, res, next) => {
   const email = String(req.body.email ?? '').trim().toLowerCase();
   const password = String(req.body.password ?? '');
   const user = await prisma.user.findUnique({ where: { email } });
-  // Symfony guarda hashes bcrypt ($2y$) y bcryptjs los entiende
   const ok = user && (await bcrypt.compare(password, user.password));
   if (!ok) {
     return res.status(401).render('security/login.njk', { lastUsername: email, error: 'Invalid credentials.' });
@@ -32,7 +29,6 @@ auth.post('/login', async (req, res, next) => {
   logIn(req, user, (err) => (err ? next(err) : res.redirect('/')));
 });
 
-// Symfony usaba GET /logout; mantenemos el mismo enlace
 auth.get('/logout', (req, res, next) => {
   const keep = req.session._cart;
   req.session.regenerate((err) => {

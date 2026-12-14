@@ -1,7 +1,5 @@
 import crypto from 'node:crypto';
 
-// Token CSRF guardado en la sesión. Se envía en el campo `_csrf` de los formularios
-// o en la cabecera `X-CSRF-Token` de las peticiones fetch/ajax.
 export function csrf(req, res, next) {
   req.session.csrfToken ??= crypto.randomBytes(24).toString('hex');
   res.locals.csrfToken = req.session.csrfToken;

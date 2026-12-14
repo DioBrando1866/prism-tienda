@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { ProductsService } from '../services/ProductsService.js';
 
-// Prefijo /api/productos (como #[Route(path:'/api/productos')])
 export const api = Router();
 
 api.get('/:id', async (req, res) => {

@@ -1,4 +1,3 @@
-// Nombres de ruta (como los `name:` de Symfony) -> URL. Se usan en las plantillas con path('nombre').
 export const ROUTES = {
   index: '/',
   about: '/about',
@@ -34,7 +33,6 @@ export function path(name, params = {}) {
   return qs ? `${url}?${qs}` : url;
 }
 
-// Nombre de la ruta actual (para marcar el enlace activo del menú)
 export function routeNameFor(urlPath) {
   const p = urlPath.length > 1 ? urlPath.replace(/\/+$/, '') : urlPath;
   const top = '/' + p.split('/')[1];

@@ -2,8 +2,6 @@ import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 
-// Prisma 7 se conecta mediante un "driver adapter". Para MySQL se usa el de MariaDB,
-// que también habla con MySQL. Troceamos DATABASE_URL (mysql://user:pass@host:port/db).
 const url = new URL(process.env.DATABASE_URL ?? '');
 
 const adapter = new PrismaMariaDb({
